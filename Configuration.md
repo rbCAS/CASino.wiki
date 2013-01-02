@@ -14,5 +14,9 @@ In production it would be:
 
     DATABASE_ENV=production rake casino_core:db:schema:load
 
+After an update of the CASino gem, run:
+
+    rake casino_core:db:migrate
+
 ## config/cas.yml
 ### Authenticators
