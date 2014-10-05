@@ -1,1 +1,0 @@
-See https://github.com/rbCAS/CASino/wiki/Authenticators
