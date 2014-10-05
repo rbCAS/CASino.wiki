@@ -2,4 +2,10 @@ Welcome to the CASino wiki!
 
 ***
 
-* [Authenticators List](https://github.com/rbCAS/CASino/wiki/Authenticators-List)
+* [Authenticators](https://github.com/rbCAS/CASino/wiki/Authenticators)
+
+***
+
+# External Resources
+
+* [Building a development CAS environment with CASinoApp and casino-test_authenticator](http://beez.ly/2014/05/15/building-a-development-cas-environment-with-casinoapp-and-casino-test_authenticator/)
