@@ -40,6 +40,10 @@ If the login succeeds, the user is automatically redirect to the `service` with 
 
 If the login fails for whatever reason, the user is redirect to the normal login form.
 
+# Authenticator
+
+All official authenticators support Auth Token Login. If you are using a custom authenticator, it has to present a `load_user_data(username)` method. The method should return the user data in the same format as the `validate(username, password)` method. If no matching user is found, `nil` must be returned.
+
 # Example Code
 
 1. Generate a private/public key pair:
