@@ -53,9 +53,9 @@ If the login fails for whatever reason, the user is redirect to the normal login
 3. The following Ruby code can now be used to generate an Auth Token with valid signature:
    ``` Ruby
 require 'base64'
+require 'cgi'
 require 'json'
 require 'net/http'
-require 'open-uri'
 
 class AuthTokenLoginGenerator
   def initialize(options = {})
@@ -99,7 +99,7 @@ class AuthTokenLoginGenerator
   end
 
   def url_for(data, signature, service)
-    "#{@options[:base_uri]}/authTokenLogin?ats=#{URI::encode(encode(signature))}&at=#{URI::encode(encode(data))}&service=#{URI::encode(service)}"
+    "#{@options[:base_uri]}/authTokenLogin?ats=#{CGI.escape(encode(signature))}&at=#{CGI.escape(encode(data))}&service=#{CGI.escape(service)}"
   end
 
   def private_key
