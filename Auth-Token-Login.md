@@ -1,4 +1,4 @@
-The *Auth Token Login* mechanism introduced in CASino 4.0.0 allows you to log in any user without presenting a login dialog. This can be used to automatically login a user after he completed sign up in an application independent from CASino.
+The *Auth Token Login* mechanism introduced in CASino 4.0.0 allows you to log in any user without presenting a login dialog. This can be used to automatically login a user after a completed sign up in an application independent from CASino.
 
 # Auth Token
 
