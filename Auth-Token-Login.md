@@ -6,7 +6,7 @@ Auth Tokens are essentially base64-encoded JSON documents with the following str
 
 ``` Ruby
 {
-  "authenticator": "my_company_ldap", # identifier of the authenticator the user normally uses
+  "authenticator": "my_company_ldap", # identifier of the authenticator the user normally uses (as in cas.yml)
   "username": "example",              # username 
   "ticket": "ATT-1234"                # unique one-time Auth Token Ticket (see below)
 }
