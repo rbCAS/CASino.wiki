@@ -33,7 +33,7 @@ To login a user with an Auth Token, the user has to be redirect to `/authTokenLo
 | Parameter     | Description                         | Required |
 | ------------- | ----------------------------------- | -------- |
 | `at`          | base64-encoded Auth Token           | Yes      |
-| `ats`         | base64-encoded Auth Token signature | Yes      |
+| `ats`         | base64-encoded Auth Token Signature | Yes      |
 | `service`     | Service to redirect to after login  | No       |
 
 If the login succeeds, the user is automatically redirect to the `service` with a valid Service Ticket. If you do not specify a `service`, the user is instead redirected to CASino's session overview.
