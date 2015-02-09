@@ -2,7 +2,7 @@ Welcome to the CASino wiki!
 
 * [Official Documentation](http://casino.rbcas.com/docs/)
 * [Authenticators](https://github.com/rbCAS/CASino/wiki/Authenticators)
-* [Auth Token Login](https://github.com/rbCAS/CASino/wiki/Auth Token Login)
+* [Auth Token Login](https://github.com/rbCAS/CASino/wiki/Auth-Token-Login)
 
 ***
 
