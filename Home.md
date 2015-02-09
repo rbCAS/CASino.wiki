@@ -9,3 +9,4 @@ Welcome to the CASino wiki!
 ## External Resources
 
 * [Building a development CAS environment with CASinoApp and casino-test_authenticator](http://beez.ly/2014/05/15/building-a-development-cas-environment-with-casinoapp-and-casino-test_authenticator/)
+* [History of CASino](http://www.codinghell.ch/blog/2013/03/30/casino-an-easy-to-use-single-sign-on-sso/)
