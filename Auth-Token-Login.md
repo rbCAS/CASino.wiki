@@ -54,64 +54,64 @@ All official authenticators support Auth Token Login. If you are using a custom 
    ```
 
 2. Place the `public.pem` in the `config/auth_token_signers/` directory of your Rails application. You can change the name if desired, just make sure to keep the file extension `.pem`.
-3. The following Ruby code can now be used to generate an Auth Token with valid signature:
+3. The following Ruby example code can now be used to generate an Auth Token with valid signature:
    ``` Ruby
-require 'base64'
-require 'cgi'
-require 'json'
-require 'net/http'
+    require 'base64'
+    require 'cgi'
+    require 'json'
+    require 'net/http'
 
-class AuthTokenLoginGenerator
-  def initialize(options = {})
-    @options = options
-  end
+    class AuthTokenLoginGenerator
+      def initialize(options = {})
+        @options = options
+      end
 
-  def login_url(authenticator, username, service)
-    data = {
-      ticket: acquire_auth_token_ticket,
-      username: username,
-      authenticator: authenticator
-    }.to_json
-    signature = sign(data)
-    url_for(data, signature, service)
-  end
+      def login_url(authenticator, username, service)
+        data = {
+          ticket: acquire_auth_token_ticket,
+          username: username,
+          authenticator: authenticator
+        }.to_json
+        signature = sign(data)
+        url_for(data, signature, service)
+      end
 
-  private
-  def acquire_auth_token_ticket
-    uri = URI(@options[:base_uri])
-    port = if uri.port
-             uri.port
-           elsif uri.scheme == 'https'
-             443
-           else
-             80
-           end
-    http = Net::HTTP.new(uri.host, port)
-    http.use_ssl = uri.scheme == 'https'
-    request = Net::HTTP::Post.new('/api/auth_token_tickets')
-    request.set_form_data({})
-    JSON.parse(http.request(request).body)['ticket']
-  end
+      private
+      def acquire_auth_token_ticket
+        uri = URI(@options[:base_uri])
+        port = if uri.port
+                 uri.port
+               elsif uri.scheme == 'https'
+                 443
+               else
+                 80
+               end
+        http = Net::HTTP.new(uri.host, port)
+        http.use_ssl = uri.scheme == 'https'
+        request = Net::HTTP::Post.new('/api/auth_token_tickets')
+        request.set_form_data({})
+        JSON.parse(http.request(request).body)['ticket']
+      end
 
-  def sign(data)
-    digest = OpenSSL::Digest::SHA256.new
-    private_key.sign(digest, data)
-  end
+      def sign(data)
+        digest = OpenSSL::Digest::SHA256.new
+        private_key.sign(digest, data)
+      end
 
-  def encode(value)
-    Base64.strict_encode64(value)
-  end
+      def encode(value)
+        Base64.strict_encode64(value)
+      end
 
-  def url_for(data, signature, service)
-    "#{@options[:base_uri]}/authTokenLogin?ats=#{CGI.escape(encode(signature))}&at=#{CGI.escape(encode(data))}&service=#{CGI.escape(service)}"
-  end
+      def url_for(data, signature, service)
+        "#{@options[:base_uri]}/authTokenLogin?ats=#{CGI.escape(encode(signature))}&at=#{CGI.escape(encode(data))}&service=#{CGI.escape(service)}"
+      end
 
-  def private_key
-    @private_key ||= OpenSSL::PKey::RSA.new File.read(@options[:sign_key_path])
-  end
-end
+      def private_key
+        @private_key ||= OpenSSL::PKey::RSA.new File.read(@options[:sign_key_path])
+      end
+    end
 
-atlg = AuthTokenLoginGenerator.new(base_uri: 'http://casinoapp.dev', sign_key_path: 'private.pem')
-redirect_url = atlg.login_url('my_company_ldap', 'example', 'http://www.google.com/')
-puts "Redirect to #{redirect_url}"
+    atlg = AuthTokenLoginGenerator.new(base_uri: 'http://casinoapp.dev', sign_key_path: 'private.pem')
+    redirect_url = atlg.login_url('my_company_ldap', 'example', 'http://www.google.com/')
+    puts "Redirect to #{redirect_url}"
    ```
